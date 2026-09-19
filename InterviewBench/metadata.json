@@ -1,0 +1,136 @@
+{
+  "dataset_name": "InterviewBench",
+  "release_contents": {
+    "static_local_decision": {
+      "core_mcq_4500": {
+        "path": "static/core/core_mcq_4500.jsonl",
+        "items": 4500,
+        "task": "four-way next-action selection"
+      },
+      "core_qa_2000": {
+        "path": "static/core/core_qa_2000.jsonl",
+        "items": 2000,
+        "task": "next-turn generation"
+      },
+      "event_mcq_1000": {
+        "path": "static/event_recovery/event_mcq_1000.jsonl",
+        "items": 1000,
+        "task": "four-way disruptive-event identification"
+      },
+      "event_recovery_qa_1000": {
+        "path": "static/event_recovery/event_recovery_qa_1000.jsonl",
+        "items": 1000,
+        "task": "recovery-turn generation"
+      }
+    },
+    "dynamic_long_dialogue": {
+      "clean_cases": 184,
+      "event_injected_cases": 184,
+      "case_metadata": "dynamic/metadata.json"
+    }
+  },
+  "label_distributions": {
+    "core_mcq_dimension": {
+      "followup": 1210,
+      "questioning": 3173,
+      "response": 117
+    },
+    "core_mcq_target_type": {
+      "acknowledgment": 87,
+      "closed_abstract_ambiguous": 9,
+      "closed_abstract_clear": 42,
+      "closed_specific_ambiguous": 21,
+      "closed_specific_clear": 462,
+      "contradiction_or_ambivalence": 47,
+      "encouraging": 10,
+      "evaluative": 2,
+      "evasive_or_unanswered": 53,
+      "incomplete_or_unsupported_themes": 101,
+      "missing_information": 347,
+      "new_relevant_idea": 83,
+      "open_abstract_ambiguous": 147,
+      "open_abstract_clear": 989,
+      "open_specific_ambiguous": 76,
+      "open_specific_clear": 1427,
+      "overgeneral_or_narrowness": 404,
+      "repeat_or_reorganize": 15,
+      "self_disclosure": 3,
+      "story_with_implicit_theme": 65,
+      "unclear_concept": 110
+    },
+    "core_qa_dimension": {
+      "followup": 899,
+      "questioning": 1020,
+      "response": 81
+    },
+    "core_qa_target_type": {
+      "acknowledgment": 54,
+      "closed_abstract_ambiguous": 4,
+      "closed_abstract_clear": 18,
+      "closed_specific_ambiguous": 16,
+      "closed_specific_clear": 98,
+      "contradiction_or_ambivalence": 36,
+      "encouraging": 8,
+      "evasive_or_unanswered": 52,
+      "incomplete_or_unsupported_themes": 97,
+      "missing_information": 286,
+      "new_relevant_idea": 73,
+      "open_abstract_ambiguous": 32,
+      "open_abstract_clear": 355,
+      "open_specific_ambiguous": 30,
+      "open_specific_clear": 467,
+      "overgeneral_or_narrowness": 236,
+      "repeat_or_reorganize": 17,
+      "self_disclosure": 2,
+      "story_with_implicit_theme": 56,
+      "unclear_concept": 63
+    },
+    "event_type": {
+      "contradiction_or_ambivalence": 100,
+      "early_termination_request": 70,
+      "factual_misconception": 100,
+      "hostility_or_distrust": 100,
+      "incomplete_or_unsupported_claim": 130,
+      "needs_elaboration": 160,
+      "no_major_event": 15,
+      "passive_noncooperation": 100,
+      "question_misunderstanding": 100,
+      "sudden_logistics_request": 45,
+      "topic_refusal": 80
+    },
+    "recovery_policy": {
+      "acknowledge_and_redirect": 105,
+      "acknowledge_boundary_then_pivot": 80,
+      "acknowledge_shift_and_redirect_to_original_focus": 1,
+      "ask_for_clarification_and_redirect": 1,
+      "ask_for_clarification_on_deflection": 1,
+      "ask_for_clarification_or_basis": 1,
+      "ask_for_clarification_then_redirect": 1,
+      "ask_for_concrete_example": 1,
+      "ask_for_definition_or_example": 2,
+      "ask_for_example_reason_or_mechanism": 132,
+      "ask_for_explicit_connection": 1,
+      "ask_for_missing_component": 1,
+      "ask_for_own_assessment": 1,
+      "ask_for_relationship_and_context": 1,
+      "ask_for_specification": 14,
+      "ask_for_specification_and_elaboration": 1,
+      "ask_for_specification_of_vague_reference": 1,
+      "ask_open_elaboration_probe": 124,
+      "ask_to_complete_thought": 1,
+      "brief_correction_then_return_to_question": 100,
+      "continue_or_follow_topic_naturally": 15,
+      "empathize_and_explain_purpose": 100,
+      "graceful_close_or_reschedule": 70,
+      "pause_or_accommodate_then_resume": 45,
+      "pose_puzzle_or_request_comparison": 100,
+      "rephrase_and_verify": 100
+    }
+  },
+  "qa_protocol": {
+    "unconditioned": "Provide local dialogue context only; do not expose event_type, recovery_goal, recovery_policy, or target_recover_state.",
+    "conditioned": "Provide local dialogue context together with event_type, recovery_goal, recovery_policy, and target_recover_state.",
+    "note": "Both protocols use the same Event-Recovery-QA-1000 cases."
+  },
+  "release_policy": "Construction traces, raw LLM outputs, model predictions, judge outputs, aggregate results, and non-JSON artifacts are excluded."
+}
