@@ -1,0 +1,23 @@
+model:
+  name: "dbmdz/bert-large-cased-finetuned-conll03-english"
+  max_length: 512
+  num_labels: 12
+  
+training:
+  epochs: 5
+  batch_size: 16
+  learning_rate: 2e-5
+  weight_decay: 0.01
+  warmup_steps: 500
+  gradient_accumulation_steps: 2
+  seed: 42
+  
+evaluation:
+  evaluation_strategy: "epoch"
+  save_strategy: "epoch"
+  metric_for_best_model: "f1"
+  load_best_model_at_end: true
+  
+output:
+  output_dir: "../models/resume_ner"
+  logging_dir: "../experiments/logs"
